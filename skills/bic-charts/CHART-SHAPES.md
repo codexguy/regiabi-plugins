@@ -108,11 +108,13 @@ on the same picture, not a looser one.
 | Pair plot (scatter matrix) | 3 continuous | needs 400x400 px | D3, Matplotlib, Plotly, Seaborn | Requires at least three continuous variables |
 | Parallel coordinates | 3 continuous | needs 700x480 px | D3, Plotly | Best for 4-8 numeric dimensions and up to ~1000 rows (heavier overlap with more) |
 | Pareto chart | 1 categorical | <=30 categories, needs 320x280 px | D3, MATPLOTLIB, PLOTLY | Best for finding the vital few: defect/complaint/incident counts by cause, revenue concentration by product or customer (the 80/20 view) |
+| Pictograph | 1 categorical | <=20 categories, needs 260x220 px | D3 | A count or amount per category for a few to a dozen categories, such as customers by plan or orders by region; values of zero or more |
 | Pie chart | 1 categorical | <=10 categories, needs 280x280 px | D3, Matplotlib, Plotly | Requires one categorical variable with proportions |
 | Polar plot | 1 continuous | needs 299x283 px | D3, Matplotlib, Plotly | Requires angle and radius (two continuous variables) |
 | Progress ring | 1 continuous, a bounded scale | needs 160x160 px | D3 | A value against a ceiling the data states, overall or one ring per category, in a small or square tile - percent complete, attainment, utilisation; a constant value is a valid reading |
 | Quadrant chart | 2 continuous | needs 460x340 px | D3 | Two measures for each item, ideally with a column naming the items (products, accounts, tasks) |
 | Radar (spider) chart | 1 continuous | <=8 axes, needs 700x480 px | D3, Matplotlib, Plotly | Requires multiple continuous variables across categories |
+| Radial bar chart | 1 categorical | <=20 categories, needs 260x220 px | D3 | One value per category for a few to a dozen categories, such as revenue by region or tickets by team; values of zero or more |
 | Range-compare time series | 1 continuous, 15+ time points | needs 480x320 px | D3 | Best for a single measure tracked over many dates when the story is a chosen window: drag the two handles to total a period and compare its endpoints, like revenue across a campaign or sensor readings around an incident |
 | Regression plot (line with CI) | 2 continuous | needs 294x380 px | D3, Matplotlib, Plotly, Seaborn, Statsmodels | Requires two continuous variables - a predictor and a response |
 | Retention curves | - | needs 320x300 px | D3 | One row per customer with when they started and when they left (blank while still a customer), or their tenure and whether they left, plus a field to compare such as channel or plan - at least 30 customers |
@@ -136,11 +138,14 @@ on the same picture, not a looser one.
 | Streamgraph | 1 categorical, 1 continuous, 8+ time points | needs 520x380 px | D3, Plotly | Best with 3-12 categorical series and a continuous time axis with at least 15-30 evenly-spaced points |
 | Strip plot | 1 continuous | needs 700x480 px | D3, Matplotlib, Plotly, Seaborn | Requires one categorical and one continuous variable; jitter on the category axis prevents overplot at the same value |
 | Sunburst chart | 2 categorical, 1 continuous | needs 400x300 px | D3, Matplotlib, Plotly | Requires hierarchical categorical data |
+| Swimlane chart | 2 categorical, 1 temporal | <=120 categories, needs 420x260 px | D3 | Activities with a start date and a column naming each, plus a column for its lane such as owner, team or stage; add an end date to draw bars |
 | Table with embedded | 1 categorical, 1 continuous | <=40 categories, needs 294x200 px | D3 | Best for a small set of items compared across several attributes at once (a forecast/roster/scorecard table) |
 | Ternary plot | 3 continuous | needs 294x320 px | D3 | Three measures that add up to the same total on every row - product mix, budget allocation, vote share, channel split |
 | Territory planner | 1 categorical, lat/lon | needs 420x380 px | D3 | One row per account with its location, its current rep and a workload measure - accounts by sales owner with yearly visit hours, stores by area manager - for 2 to 12 reps in North America |
 | Thermometer | 1 continuous, a bounded scale | needs 90x220 px | D3 | A value against a ceiling the data states, overall or one tube per category, in a tall narrow tile - a sidebar rail or a column of KPIs down a page edge; a constant value is a valid reading |
 | Time series plot | 1 continuous | needs 460x340 px | D3, Plotly | Requires a datetime axis with at least one continuous variable |
+| Timeline | 1 categorical, 1 temporal | <=80 categories, needs 420x260 px | D3 | A date for each event and a column naming it, such as launches, milestones or a history; add an end date to show spans |
+| Tornado chart | 1 categorical, 2 continuous | <=40 categories, needs 420x300 px | D3 | A category column with two measures to set against each other, such as men and women by age band, or a low and high case for each driver |
 | Trail | 2 continuous | needs 294x220 px | D3 | Best when a series has both a level and a weight: price with traded volume, sentiment with mention count, a metric with the sample size behind it |
 | Treemap | 1 categorical, 1 continuous | needs 240x220 px | D3, Matplotlib, Plotly | Requires hierarchical categorical data with values |
 | US hex-tile cartogram | 1 categorical, geo: us-state-code/us-state-name | needs 400x300 px | D3 | Best with one row per US state and a single measure, when the question is which states are high or low rather than where they are |
