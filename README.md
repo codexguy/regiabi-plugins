@@ -154,6 +154,12 @@ suit your semantic model. `suggest_charts` answers from the model's own numbers.
   skips it), and **`preview.html` loads d3 and mermaid from cdn.jsdelivr.net** when you open it (it's only written
   when you pass `preview_html: true`).
 
+## Try it on Glama
+
+[![codexguy/regiabi-plugins MCP server](https://glama.ai/mcp/servers/codexguy/regiabi-plugins/badges/score.svg)](https://glama.ai/mcp/servers/codexguy/regiabi-plugins)
+
+The server is listed on Glama, where you can read its tools and try it before installing: [glama.ai/mcp/servers/codexguy/regiabi-plugins](https://glama.ai/mcp/servers/codexguy/regiabi-plugins).
+
 ## Learn more
 
 - [RegiaBI for developers](https://bizintelligencechampions.com/regiabi/developers?loc=ghmcp): docs, examples and
