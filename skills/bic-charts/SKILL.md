@@ -76,8 +76,8 @@ the engine will actually accept. Read the LIMITS column carefully: **the units d
 is capped on EDGES and a chord on NODES, so `<=80 edges` is the tighter constraint on the same
 picture, not the looser one.
 
-**Then profile before you commit.** `assess_data_shape` is free, local, and needs no credentials —
-it never leaves your machine. Run it on a candidate pull, look at what came back, and adjust the
+**Then profile before you commit.** `assess_data_shape` is free and needs no credentials. On the local
+server your table never leaves your machine; the hosted server receives it to profile it. Run it on a candidate pull, look at what came back, and adjust the
 query until the shape is what you meant. Only then spend a metered `list_eligible_charts` call.
 Getting the grain wrong is cheap to fix here and expensive to fix after generation. For a second
 chart, read each measure's `collinearWithMeasures` and `maxAbsMeasureCorrelation`: two measures
