@@ -157,11 +157,14 @@ suit your semantic model. `suggest_charts` answers from the model's own numbers.
 ## Try it on Glama
 
 [![codexguy/regiabi-plugins MCP server](https://glama.ai/mcp/servers/codexguy/regiabi-plugins/badges/score.svg)](https://glama.ai/mcp/servers/codexguy/regiabi-plugins)
+[![RegiaBI MCP connector](https://glama.ai/mcp/connectors/com.bizintelligencechampions/regia-bi-charts/badges/score.svg)](https://glama.ai/mcp/connectors/com.bizintelligencechampions/regia-bi-charts)
 
 The server is listed on Glama, where you can read its tools and try it before installing: [glama.ai/mcp/servers/codexguy/regiabi-plugins](https://glama.ai/mcp/servers/codexguy/regiabi-plugins).
 
 ## Learn more
 
+- RegiaBI on the web: [what RegiaBI is](https://bizintelligencechampions.com/regiabi?loc=ghplrb), [the chart
+  gallery](https://bizintelligencechampions.com/charts?loc=ghplch) and [the data visualization academy](https://bizintelligencechampions.com/academy?loc=ghplac)
 - [RegiaBI for developers](https://bizintelligencechampions.com/regiabi/developers?loc=ghmcp): docs, examples and
   live demos
 - [`@bicharts/chart-mcp` on npm](https://www.npmjs.com/package/@bicharts/chart-mcp): every tool's parameters and
