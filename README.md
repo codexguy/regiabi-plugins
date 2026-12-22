@@ -69,7 +69,7 @@ copilot plugin install regiabi-charts@regiabi
 codex plugin marketplace add codexguy/regiabi-plugins
 ```
 
-Then install RegiaBI apps from the Plugins Directory.
+Then install RegiaBI from the Plugins Directory.
 
 ### Gemini CLI
 
