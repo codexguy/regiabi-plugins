@@ -91,7 +91,7 @@ on the same picture, not a looser one.
 | KDE plot (1D & 2D) | 1 continuous | needs 400x300 px | D3, Matplotlib, Plotly, Seaborn, Statsmodels | Requires one continuous variable (or two for 2D KDE) |
 | Lag plot (scatter of value vs lag) | 1 continuous, 20+ time points | needs 280x280 px | D3, Matplotlib, Plotly, Seaborn, Statsmodels | Requires a datetime series with one continuous variable |
 | Line chart | 1 continuous | needs 400x300 px | D3, Matplotlib, Plotly, Seaborn | One or more continuous series over an ordered/temporal axis |
-| Linear gauge | 1 continuous, a bounded scale | needs 180x50 px | D3 | A value against a ceiling the data states, overall or one track per category, in a short wide tile - percent complete, utilisation, progress to a target; a constant value is a valid reading |
+| Linear gauge | 1 continuous, a bounded scale | needs 180x50 px | D3 | A value against a ceiling the data states, overall or one track per category, in a short wide tile - percent complete, utilization, progress to a target; a constant value is a valid reading |
 | Lollipop chart | 1 categorical, 1 continuous | <=50 categories, needs 700x480 px | D3, PLOTLY | Best as a cleaner bar replacement for ranking many categories by a single measure |
 | Marimekko / Mosaic plot | 2 categorical, 1 continuous | needs 320x280 px | D3 | Best for 3-10 outer × 3-10 inner categories with a positive measure |
 | Mermaid diagram | 1 categorical | <=150 categories, needs 360x240 px | D3 | A source and a target column (a process, a hand-off chain, a dependency list), two to four nested categories (an org or product hierarchy), or a date beside an event name (milestones, releases, history) - up to a few dozen boxes |
@@ -106,7 +106,7 @@ on the same picture, not a looser one.
 | Oceania (Bubbles) | lat/lon | needs 294x300 px | D3 | Best for point, city, province or country data within Oceania: stores, offices, customers or revenue by place, with a measure for bubble size and optionally a second measure or category for color |
 | Oceania Choropleth | 1 categorical, geo: country-iso3/country-iso2/country-name | <=250 categories, needs 294x300 px | D3 | Best for country-level metrics when the countries are in Oceania: sales, users, or population by country (keyed to country names or ISO codes) |
 | Oceania Choropleth (by province) | 1 categorical, geo: admin1-code/admin1-name/city-name/city-name-world/latlon | <=2000 categories, needs 294x300 px, host-only: the Power BI visual and the Excel add-in, never this MCP | D3 | Best for metrics by province, state or region in Oceania, or by city when you want the cities summed into their provinces (keyed to province names, ISO codes or city names) |
-| Org chart | 2 categorical | <=1000 categories, needs 360x240 px | D3 | A column naming each person or unit and a column naming who each reports to (ids or names), or nested levels such as division and team; add a title or department |
+| Org chart | 2 categorical | <=1000 categories, needs 640x420 px | D3 | A column naming each person or unit and a column naming who each reports to (ids or names), or nested levels such as division and team; add a title or department |
 | Origin-Destination Flow Map | lat/lon | needs 294x300 px | D3 | Best for movement between places: flight routes, shipping and trade lanes, migration, commutes or transfers, where each row names where something started and where it ended plus a measure of how much moved |
 | Packed circles | 2 categorical, 1 continuous | needs 280x280 px | D3 | Best with one numeric measure plus 1-2 categorical groupings producing 20-150 leaves |
 | Pair plot (scatter matrix) | 3 continuous | needs 400x400 px | D3, Matplotlib, Plotly, Seaborn | Requires at least three continuous variables |
@@ -115,7 +115,7 @@ on the same picture, not a looser one.
 | Pictograph | 1 categorical, 1 continuous | <=20 categories, needs 260x220 px | D3 | A count or amount per category for a few to a dozen categories, such as customers by plan or orders by region; values of zero or more |
 | Pie chart | 1 categorical | <=10 categories, needs 280x280 px | D3, Matplotlib, Plotly | Requires one categorical variable with proportions |
 | Polar plot | 1 continuous | needs 299x283 px | D3, Matplotlib, Plotly | Requires angle and radius (two continuous variables) |
-| Progress ring | 1 continuous, a bounded scale | needs 160x160 px | D3 | A value against a ceiling the data states, overall or one ring per category, in a small or square tile - percent complete, attainment, utilisation; a constant value is a valid reading |
+| Progress ring | 1 continuous, a bounded scale | needs 160x160 px | D3 | A value against a ceiling the data states, overall or one ring per category, in a small or square tile - percent complete, attainment, utilization; a constant value is a valid reading |
 | Quadrant chart | 2 continuous | needs 460x340 px | D3 | Two measures for each item, ideally with a column naming the items (products, accounts, tasks) |
 | Radar (spider) chart | 1 continuous | <=8 axes, needs 700x480 px | D3, Matplotlib, Plotly | Requires multiple continuous variables across categories |
 | Radial bar chart | 1 categorical, 1 continuous | <=20 categories, needs 260x220 px | D3 | One value per category for a few to a dozen categories, such as revenue by region or tickets by team; values of zero or more |

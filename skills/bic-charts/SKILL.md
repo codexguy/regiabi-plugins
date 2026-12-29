@@ -627,7 +627,7 @@ column repeated on every fact row (a country's population on each sale) sums to 
 distribution, customer segments or a map of accounts takes one row per customer, account or order - the raw facts -
 and the engine does the shaping. For totals (revenue by region, a monthly trend) the chart's grain is the simplest
 request. Raw rows work too where the list offers grains: the types that draw totals are then listed under "Fits once the
-rows are totalled", once per grain, and the person picks one (step 4). Where a list shows no such heading, raw rows for a
+rows are totaled", once per grain, and the person picks one (step 4). Where a list shows no such heading, raw rows for a
 total lose the bar, card and donut charts: query the chart's grain.
 Ratio measures (a growth %, an attainment %, a share) and measures from different fact tables stay as the model
 computes them: raw rows can't rebuild them.
@@ -773,10 +773,10 @@ without naming:
 | how far apart the outcomes of several assumptions land | What-if scenarios |
 | every place drawn at the same size, because which are high or low matters more than where | World tile-grid cartogram (or US hex-tile cartogram for states) |
 | actual against a budget, plan or target, with the gap shown for each period or unit | Variance chart (budget vs actual) |
-| that same actual-against-target comparison across many accounts or nested groups, read as a table with subtotals | Variance grid (a preview type) - it needs a category to group by; a date series alone is the Variance chart |
+| that same actual-against-target comparison across many accounts or nested groups, read as a table with subtotals | Variance grid - it needs a category to group by; a date series alone is the Variance chart |
 | one total split into its parts level by level, with the reader choosing which field splits each level (a decomposition tree) | Decomposition cards (a preview type) - it needs a measure that adds up and two or more category fields; the opening, re-splitting and paging are drawn inside the chart |
-| a table with one row per item and each value DRAWN (bars, dots or icons in the cells), compact, for scanning down a column and nothing more | Table with embedded |
-| a table a reader WORKS with: sorts, drags column widths, copies cells out, hides columns, scrolls a wide table sideways with frozen columns or rows, opens a row's detail; plain values by default, and where the request asks, data bars, chips, icons, or one value compared with several others as bars (this week against its averages) | Interactive table (a preview type) - name the cells to draw in `prompt`; widths, sort and hidden columns are the reader's, kept through the host's view state |
+| a table with one row per item and each value DRAWN (bars, dots or icons in the cells), so a reader compares the items down a column; a click on a header sorts it, the sort is kept, and the first column can stay in place | Table with embedded |
+| a table a reader WORKS with: sorts, searches the rows, filters a column, drags column widths, copies cells out, hides columns, scrolls a wide table sideways with frozen columns or rows, opens a row's detail; plain values by default, and where the request asks, data bars, chips, icons, or one value compared with several others as bars (this week against its averages) | Interactive table - name the cells to draw in `prompt`; widths, sort and hidden columns are the reader's, kept through the host's view state |
 | circling a group of points to see what sets them apart from the rest | Selection explainer (a preview type) - the lasso and the comparison are drawn inside the chart; put the other fields to compare in the same table (which ones: below); on a page, give it `selects` so a circled group filters the page (step 6) |
 | how long customers stay, by channel or plan, and whether a gap between groups is real | Retention curves (a preview type) - one row per customer with the start and end dates; the Compare by switch is drawn inside the chart |
 | each start month or quarter's share of customers still with us one, three, six or more months later | Cohort retention triangle (a preview type) - it needs the start date; the months nobody could have been watched yet are drawn as not seen, never 0% |
@@ -786,13 +786,15 @@ If the list doesn't offer what you expected, read its notes: it names a type ref
 when your table is small, and it says when `name_filter` hid description matches.
 
 **A grain is the person's choice, like the chart's form.** When the rows are finer than a type draws (raw rows where
-it wants one per category), the list offers that type under "Fits once the rows are totalled", once per grain: each row
-says how the rows are totalled first and carries a `projection` key, and a type listed twice is the same chart at two
+it wants one per category), the list offers that type under "Fits once the rows are totaled", once per grain: each row
+says how the rows are totaled first and carries a `projection` key, and a type listed twice is the same chart at two
 grains. Don't pick one yourself and don't re-query to total the rows in DAX: ask which grain they want in their own
 words ("revenue per country, or per region?"), then pass that row's name as `chart_type` and its key, copied exactly,
 as `projection`. The chart is drawn at that grain and says so.
 
-The Interactive table and the Variance grid are preview types too, so either may be missing from the list. When the person asked for one and it isn't listed, say so and ask how to go on; don't build a table by hand in its place.
+**When both tables fit, choose by what the reader does beyond sorting.** Both sort on a header click, keep the reader's sort and can hold the first column in place, so a request for those doesn't decide it. If the reader must also search, filter a column, set column widths, hide columns, copy cells out or open a row's detail, it's the Interactive table. If the request asks for none of those and wants the values drawn, or compared down a column, it's Table with embedded. A request for both (values drawn and a search box, say) gets the Interactive table with the cells to draw named in `prompt`: it can draw values, and Table with embedded can't add a search. The number of rows doesn't decide it; having to find one row among many does, because that's a search. A request that says only "a table of X by Y", with nothing drawn and nothing to do, goes by what its rows are: figures to compare down a column (revenue and margin by category) get Table with embedded, and records to read one by one (orders, tickets) get the Interactive table. The same request then gets the same table every time, so don't ask the person to choose between the two.
+
+When the person asked for the Interactive table or the Variance grid and the list doesn't offer it for their data, say so with the list's reason and ask how to go on; don't build a table by hand in its place.
 
 Retention curves, the Cohort retention triangle and the Churn risk list are preview types, so any of them may be missing from the list; when the person asked for one and it isn't listed, say so and ask how to go on. Query ONE row per customer: the start and end dates as dates (a blank end while still a customer), the as-of date if the model has one (a snapshot date or a `Data As Of` measure), the fields to compare, the customer's key and name, and last activity as a measure; pass the customer key as the id even when a name reads better (two customers can share a name, and a repeated id counts once), and the list shows the name beside it. A headline figure beside these charts says what it is measured over and when: 12-month retention names its base (customers who joined at least 12 months before the as-of date), a "last 90 days" count names the day it ends, and a blank figure says why (no customer in the pick can be measured that long), never a bare n/a. Never join the activity rows into the customer query, and never compute retention, a curve, a cohort share or a risk score in the app: every number and word is the chart's.
 
@@ -1040,6 +1042,12 @@ others. So its query takes NONE of the page's picks, it carries each pick's key 
 quarter pick), and the picks go in `viewedBy={[channel, quarter]}`: the chart rates against everyone and lists the picked
 customers, and its caption says both ("124 active customers in 2023 Q2 ...; each rated against all 3,600 customers").
 
+**A click that only says what a form is for is page state, not a page filter.** A row click that names the customer a
+note or a task goes to, while no panel narrows to that customer, isn't a filter: held in `useBicFilter` it puts
+"Customer: Acme" in the filter bar over panels that still show everyone. Take the click with the chart's `onSelectRows`,
+keep the row's key and name in `useState` (an empty list clears them), and let the form say it: "Note for Acme". If any
+panel follows the pick too, it's a page filter, and the form reads the same filter's `value`.
+
 **A panel a pick cannot reach says so on its card.** When a pick can't reach a panel or one of its encodings (its query
 takes only part of the pick's key, or none of it), or a figure's measure removes that pick's filter on purpose (a close
 rate kept across every stage beside open pipeline that follows the stage), that card says so in one line: "Close rate
@@ -1123,9 +1131,8 @@ More the page gets from the same filters, each one line:
 
 **Notes (or flags) on marks, end to end.** People leave a note on a country, a route, a product, and see
 it on that mark: the notes live in Rayfin's data service, and the badge is the chart's `annotations`.
-This recipe was checked against Rayfin's own docs for Rayfin 1.36.1 (a preview), and its init flags and type-check
-edits again on a real build on 1.36.2, the version `setup_fabric_app` installs as this is written; on those it IS the
-version-matched source:
+This recipe was checked against Rayfin's own docs and on real builds, on 1.36.1 and 1.36.2 and again on 2.1.0 and 2.2.0 (a new app,
+through its type check and the build of its server functions); on those it IS the version-matched source:
 follow it as written, and read Rayfin's docs (`node_modules/@microsoft/rayfin-guide/assets/docs/data/`)
 only for what it doesn't cover. `setup_fabric_app`'s reply names the version it installed; where that
 differs from those, Rayfin's docs win.
@@ -1144,15 +1151,21 @@ and `.gitignore`, so `git diff` both and put back what's yours: on the template'
 `connectors:` list in `rayfin/rayfin.yml` (put it back, or run the same `npx rayfin connector add` again - without it
 the app and `query_semantic_model` have no model) and the template's `.gitignore` lines; on the older layout, on 1.36.1, it
 dropped the `src/fabric.generated.ts` line. It writes `rayfin/tsconfig.json` - keep its
-`outDir`, `.temp/compiled`, which is where the deploy reads the entities from - and no entities. On 1.36.2 it
+`outDir`, `.temp/compiled`, which is where the deploy reads the entities from - and no entities. From 1.36.2 on it
 writes no `rayfin/data/schema.ts` either: don't write one by hand - `setup_fabric_app` with `features` (step c) writes it
 when `rayfin/rayfin.yml` shows the data service on.
 
 Then turn Rayfin's functions on, because each save runs on the server, which stamps its time (step e):
 `npx rayfin functions init`. It scaffolds `rayfin/functions` (its `function_app.ts` and generated `types.ts`) and sets
-`services.functions` in `rayfin/rayfin.yml`, with `auth.type: application`.
+`services.functions` in `rayfin/rayfin.yml`, with `auth.type: application`. The functions are a TypeScript project of their
+own, which the app's `npx tsc -b` doesn't build and the deploy does: after step c, and after each function you write, run
+`npm run build` in `rayfin/functions`. On Rayfin 2 `functions init` leaves out its link to `rayfin/` while that folder
+holds no source file, and a function that imports `../../data/schema.js` then fails with TS6059: `setup_fabric_app` with
+`features` adds the link; without features, add `"references": [{ "path": ".." }]` to `rayfin/functions/tsconfig.json`.
 
-*b. Make it type-check.* Three edits, each needed on the data app template:
+*b. Make it type-check.* On Rayfin 2, one edit: type the client with your schema in `src/lib/rayfin-client.ts`,
+`data: dataService<AppSchema>()`, with `import type { AppSchema } from "../../rayfin/data/schema";`. On Rayfin 1, three
+edits, each needed on the data app template:
 - `rayfin/tsconfig.json`, in `compilerOptions`: `"tsBuildInfoFile": ".temp/tsconfig.tsbuildinfo"` and
   `"allowImportingTsExtensions": false` (it inherits both from the root: TS6377 and TS5096 otherwise).
 - the root `tsconfig.json`: `"references": [{ "path": "./rayfin" }]`.
@@ -1250,7 +1263,7 @@ files do:
   none, `xms_attr.<app>.rfn_email`. It never falls back to `preferred_username` or `upn`: the session's email never
   comes from them, so where they differ the person's own email is refused, or a name passes that the policy refuses.
 - **When** is the server's clock, never the browser's: every write that records a time (an item created, an item
-  marked done) goes through a Rayfin function that stamps it on the server. Rayfin's data layer (checked on 1.36.2) has
+  marked done) goes through a Rayfin function that stamps it on the server. Rayfin's data layer (checked on 2.2.0) has
   no server-time default for a field (a `default` is a fixed value), so the browser never sends the time at all. The
   function saves with `ctx.getDataClient()`, which carries the caller's identity and permissions, so the who-check
   above still holds.
@@ -1322,6 +1335,9 @@ const markDone = useCallback(async (taskId: string) => {
     last, so an item just closed shows open again.
   - Show "Loading..." until the first load lands, and the load's error when it fails - never an empty list's words
     ("Nothing open") before the rows are in.
+  - A `<select>` whose value isn't one of its options shows its "Pick ..." line while the form still holds that value, so
+    Save stays on and files a name nobody sees. Read the value through the list, `owners.includes(owner) ? owner : ""`,
+    both for the field and for what turns Save on.
   - A form's default that comes from data loading elsewhere (the item's owner) is adopted when it arrives, unless the
     reader has already chosen; a lookup behind a choice list that fails says so in the form.
   - A due date is a calendar day with no time zone, and both sides read "today" one way. The form gives the field
@@ -1406,7 +1422,7 @@ const markDone = useCallback(async (taskId: string) => {
 - **A dialog of your own** (a form over the page) uses `useDialogFocus(ref, onClose)` from `src/lib/bic-dialog.ts`:
   Tab stays inside it, Escape closes it (it asks first when a field holds typed text, and an open list inside it, such
   as the target picker's, takes its own Escape), and focus goes back to what opened it - or, when a save repainted that (a
-  chart's badge), to its replacement. Typed means the reader changed a field and it holds text that differs from what
+  chart's badge), to its replacement; a form opened from a dialog it replaces gives it back to what opened that dialog. Typed means the reader changed a field and it holds text that differs from what
   it held when the dialog opened: a field you fill (the picker started at the chart's pick, a form opened on a saved row)
   isn't typed, so `closeFromBackdrop` still closes it. Save through the form's `onSubmit` and clear the fields on
   success: the helper then takes what the fields hold as the new start, so a country chosen before the save no longer
